@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flores Amarillas — Para mi princesa</title>
+  <style>
+    :root{
+      --bg:#FFF8EE;
+      --card:#fff;
+      --accent:#F5D547;
+      --stem:#2f8f46;
+      --center:#b36f00;
+      --shadow: rgba(0,0,0,0.08);
+      --text:#2b2b2b;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #FFFDF8 0%, #FFFAE6 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      color:var(--text);
+    }
+
+    .card{
+      width:100%;
+      max-width:880px;
+      background:var(--card);
+      border-radius:18px;
+      box-shadow: 0 10px 30px var(--shadow);
+      padding:28px;
+      display:flex;
+      gap:24px;
+      align-items:center;
+    }
+
+    /* Left: SVG area */
+    .art{
+      width:48%;
+      min-width:300px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+    svg{width:100%; height:auto; max-width:360px; display:block;}
+
+    /* Floating animation for entire bouquet */
+    .float {
+      animation: floaty 4s ease-in-out infinite;
+      transform-origin:50% 80%;
+    }
+    @keyframes floaty{
+      0%{transform:translateY(0) rotate(-1deg)}
+      50%{transform:translateY(-6px) rotate(1deg)}
+      100%{transform:translateY(0) rotate(-1deg)}
+    }
+
+    /* Right: message area */
+    .msg{
+      width:52%;
+      padding:18px;
+    }
+    h1{
+      margin:0 0 10px 0;
+      font-size:1.6rem;
+      letter-spacing:0.2px;
+    }
+    p.lead{
+      margin:0 0 18px 0;
+      font-size:1.02rem;
+      line-height:1.5;
+      color:#333;
+    }
+    .note{
+      background:#FFFDF0;
+      border:1px solid rgba(245,213,71,0.12);
+      padding:14px;
+      border-radius:12px;
+      box-shadow: 0 6px 16px rgba(240,200,60,0.06);
+      font-size:0.98rem;
+      line-height:1.45;
+    }
+
+    .signature{
+      margin-top:16px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .heart{
+      width:44px;
+      height:44px;
+      display:inline-grid;
+      place-items:center;
+      border-radius:10px;
+      background: linear-gradient(180deg,#ffd9d9,#ffb3b3);
+      box-shadow: 0 6px 18px rgba(255,120,120,0.12);
+      font-weight:700;
+      color:#7a0b0b;
+    }
+
+    /* Responsive */
+    @media (max-width:800px){
+      .card{flex-direction:column; padding:18px}
+      .art, .msg{width:100%}
+      .art{min-width:200px}
+    }
+
+    /* small sparkle */
+    .sparkle{
+      position:absolute;
+      width:8px;height:8px;border-radius:50%;
+      background: #FFF;
+      box-shadow: 0 0 12px rgba(245,213,71,0.9);
+      opacity:0.9;
+      transform: translate(-50%,-50%);
+      animation: twinkle 2.6s linear infinite;
+    }
+    .sparkle.s1{left:14%; top:8%; animation-delay:0s}
+    .sparkle.s2{left:80%; top:20%; animation-delay:.6s}
+    .sparkle.s3{left:60%; top:78%; animation-delay:1.2s}
+    @keyframes twinkle{
+      0%{transform:scale(.6) translate(-50%,-50%); opacity:.6}
+      50%{transform:scale(1.4) translate(-50%,-50%); opacity:1}
+      100%{transform:scale(.6) translate(-50%,-50%); opacity:.6}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="Flores amarillas para mi princesa">
+    <div class="art" aria-hidden="true">
+      <div class="sparkle s1"></div>
+      <div class="sparkle s2"></div>
+      <div class="sparkle s3"></div>
+
+      <!-- Bouquet SVG -->
+      <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" class="float" role="img" aria-label="Ramo de flores amarillas">
+        <defs>
+          <linearGradient id="petalGrad" x1="0" x2="1">
+            <stop offset="0" stop-color="#FFF27A"/>
+            <stop offset="1" stop-color="#F5D547"/>
+          </linearGradient>
+          <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="1.8" result="b"/>
+            <feBlend in="SourceGraphic" in2="b"/>
+          </filter>
+        </defs>
+
+        <!-- Stems -->
+        <g stroke="none" fill="none">
+          <path d="M220 320 C210 260 200 220 200 180" stroke="#2f8f46" stroke-width="8" stroke-linecap="round"/>
+          <path d="M250 320 C260 265 280 230 290 195" stroke="#2f8f46" stroke-width="8" stroke-linecap="round"/>
+          <path d="M190 330 C160 270 140 240 120 205" stroke="#2f8f46" stroke-width="8" stroke-linecap="round"/>
+        </g>
+
+        <!-- Leaves -->
+        <g fill="#2f8f46" transform="translate(0,0)" opacity="0.95">
+          <path d="M205 245 C185 240 165 230 150 210 C170 220 190 230 205 245Z"/>
+          <path d="M265 250 C285 240 305 230 320 210 C300 220 280 230 265 250Z"/>
+        </g>
+
+        <!-- Flower 1 (right) -->
+        <g transform="translate(280,155)">
+          <g filter="url(#soft)">
+            <g>
+              <g transform="rotate(20)">
+                <ellipse cx="0" cy="-32" rx="28" ry="48" fill="url(#petalGrad)"/>
+                <ellipse cx="34" cy="-6" rx="28" ry="48" fill="url(#petalGrad)" transform="rotate(60)"/>
+                <ellipse cx="14" cy="38" rx="28" ry="48" fill="url(#petalGrad)" transform="rotate(120)"/>
+                <ellipse cx="-34" cy="6" rx="28" ry="48" fill="url(#petalGrad)" transform="rotate(240)"/>
+                <ellipse cx="-10" cy="-40" rx="28" ry="48" fill="url(#petalGrad)" transform="rotate(-30)"/>
+              </g>
+              <circle cx="0" cy="-2" r="18" fill="#b36f00"/>
+              <circle cx="-2" cy="-4" r="6" fill="#ffd97a" opacity="0.85"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- Flower 2 (center) -->
+        <g transform="translate(210,120)">
+          <g filter="url(#soft)">
+            <g>
+              <g transform="rotate(-8)">
+                <ellipse cx="0" cy="-36" rx="36" ry="62" fill="url(#petalGrad)"/>
+                <ellipse cx="46" cy"-4" rx="36" ry="62" fill="url(#petalGrad)" transform="rotate(65)"/>
+                <ellipse cx="18" cy="54" rx="36" ry="62" fill="url(#petalGrad)" transform="rotate(130)"/>
+                <ellipse cx="-46" cy="8" rx="36" ry="62" fill="url(#petalGrad)" transform="rotate(230)"/>
+                <ellipse cx="-18" cy="-54" rx="36" ry="62" fill="url(#petalGrad)" transform="rotate(-40)"/>
+              </g>
+              <circle cx="0" cy="-2" r="24" fill="#b36f00"/>
+              <circle cx="0" cy="-4" r="6" fill="#ffd97a" opacity="0.9"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- Flower 3 (left) -->
+        <g transform="translate(150,175)">
+          <g filter="url(#soft)">
+            <g>
+              <g transform="rotate(-30)">
+                <ellipse cx="0" cy="-28" rx="24" ry="44" fill="url(#petalGrad)"/>
+                <ellipse cx="34" cy="-6" rx="24" ry="44" fill="url(#petalGrad)" transform="rotate(60)"/>
+                <ellipse cx="14" cy="38" rx="24" ry="44" fill="url(#petalGrad)" transform="rotate(120)"/>
+                <ellipse cx="-34" cy="6" rx="24" ry="44" fill="url(#petalGrad)" transform="rotate(240)"/>
+                <ellipse cx="-10" cy="-40" rx="24" ry="44" fill="url(#petalGrad)" transform="rotate(-30)"/>
+              </g>
+              <circle cx="0" cy="-2" r="16" fill="#b36f00"/>
+              <circle cx="-1" cy="-3" r="5" fill="#ffd97a" opacity="0.85"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- Ribbon / wrap -->
+        <g transform="translate(170,290)">
+          <path d="M-40 18 C-20 42 60 42 86 18 L76 6 C54 26 -20 18 -40 2Z" fill="#D96B7C" opacity="0.95"/>
+          <path d="M-10 30 C10 46 70 46 92 30" stroke="#b94b61" stroke-width="2" fill="none" opacity="0.8"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="msg">
+      <h1>Para mi princesa hermosa</h1>
+      <p class="lead">Un pequeño ramo digital hecho con cariño — flores amarillas para iluminar tu día.</p>
+
+      <div class="note" role="note">
+        <strong>Mensaje:</strong>
+        <p style="margin:8px 0 0 0;">
+          Perdón por no darte esto de forma presencial y recordarte que te amo mucho.
+        </p>
+      </div>
+
+      <div class="signature" aria-hidden="true">
+        <div class="heart">♥</div>
+        <div>
+          <div style="font-weight:600">Con todo mi amor</div>
+          <div style="font-size:0.9rem; color:#666">— Tu novio muy tonto pero enamorado de ti</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
